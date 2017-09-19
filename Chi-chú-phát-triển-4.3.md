@@ -1,7 +1,7 @@
 Chi chú phát triển module cho bản NukeViet 4.3
 ## Thêm một số cấu hình cho phần comment
 ```sql
-INSERT INTO `laws_my`.`nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES
 ('vi', 'laws', 'view_comm', '6'),
 ('vi', 'laws', 'allowed_comm', '6'),
 ('vi', 'laws', 'auto_postcomm', '0'),
