@@ -18,10 +18,10 @@ INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUE
 ```sql
 CREATE TABLE IF NOT EXISTS `nv4_vi_laws_examine` (
   `id` int(11) NOT NULL,
-  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `title` varchar(255) NOT NULL,
   `weight` smallint(4) NOT NULL,
   PRIMARY KEY (id)
-) ENGINE=InnoDB;
+) ENGINE=MyISAM;
 ```
 ## Thêm bốn trường dữ liệu tại bảng nv4_vi_laws_row:
 ```sql
