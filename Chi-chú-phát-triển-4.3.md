@@ -12,9 +12,11 @@ INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUE
 ('vi', 'laws', 'sortcomm', '0'),
 ('vi', 'laws', 'captcha', '1'),
 ('vi', 'laws', 'perpagecomm', '5'),
-('vi', 'laws', 'timeoutcomm', '360');
+('vi', 'laws', 'timeoutcomm', '360'),
+('vi', 'laws', 'allowattachcomm', '360'),
+('vi', 'laws', 'alloweditorcomm', '360');
 ```
-##Thêm bảng Ủy ban thẩm tra
+## Thêm bảng Ủy ban thẩm tra
 ```sql
 CREATE TABLE IF NOT EXISTS `nv4_vi_laws_examine` (
   `id` int(11) NOT NULL,
@@ -28,5 +30,5 @@ CREATE TABLE IF NOT EXISTS `nv4_vi_laws_examine` (
 ALTER TABLE `nv4_vi_laws_row` ADD `start_comm_time` INT(11) NULL AFTER `publtime`;
 ALTER TABLE `nv4_vi_laws_row` ADD `end_comm_time` INT(11) NULL AFTER `start_comm_time`;
 ALTER TABLE `nv4_vi_laws_row` ADD `eid` INT(11) NULL DEFAULT '0' AFTER `sid`;
-ALTER TABLE `nv4_vi_laws_row` ADD `approval` TINYINT(1) NOT NULL DEFAULT '0' AFTER `status`;//Trạng thái thông qua/chưa thông qua
+ALTER TABLE `nv4_vi_laws_row` ADD `approval` TINYINT(1) NOT NULL DEFAULT '0' AFTER `status`;
 ```
