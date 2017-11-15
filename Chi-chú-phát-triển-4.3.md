@@ -19,9 +19,9 @@ INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUE
 ## Thêm bảng Ủy ban thẩm tra
 ```sql
 CREATE TABLE IF NOT EXISTS `nv4_vi_laws_examine` (
-  `id` int(11) NOT NULL,
-  `title` varchar(255) NOT NULL,
-  `weight` smallint(4) NOT NULL,
+  id smallint(4) unsigned NOT NULL AUTO_INCREMENT,
+  title varchar(250) NOT NULL,
+  weight smallint(4) unsigned NOT NULL DEFAULT '0',
   PRIMARY KEY (id)
 ) ENGINE=MyISAM;
 ```
