@@ -14,6 +14,8 @@ CREATE TABLE nv4_vi_laws_admins(
  
 # Thay đổi cấu trúc bảng cat
 
+> Cần code cập nhật các thể loại cũ sang
+
 ```sql
 ALTER TABLE nv4_vi_laws_cat ADD sort SMALLINT(5) NOT NULL DEFAULT '0' AFTER weight; 
 ALTER TABLE nv4_vi_laws_cat ADD lev SMALLINT(5) NOT NULL DEFAULT '0' AFTER sort;
