@@ -12,8 +12,9 @@ CREATE TABLE nv4_vi_laws_admins(
 ) ENGINE=MyISAM;
 ```
  
-# Thêm 2 trường sort vào bảng nv4_vi_laws_cat
+# Thay đổi cấu trúc bảng cat
 
 ```sql
-ALTER TABLE nv4_vi_laws_cat ADD sort SMALLINT(5) NOT NULL DEFAULT '0' AFTER weight; ALTER TABLE nv4_vi_laws_cat ADD lev SMALLINT(5) NOT NULL DEFAULT '0' AFTER sort;
+ALTER TABLE nv4_vi_laws_cat ADD sort SMALLINT(5) NOT NULL DEFAULT '0' AFTER weight; 
+ALTER TABLE nv4_vi_laws_cat ADD lev SMALLINT(5) NOT NULL DEFAULT '0' AFTER sort;
 ```
