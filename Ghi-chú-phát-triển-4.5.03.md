@@ -9,6 +9,10 @@ ADD `subcatid` VARCHAR(255) NOT NULL DEFAULT '' COMMENT 'Danh sách ID lĩnh v�
 ADD INDEX `sort` (`sort`);
 
 ALTER TABLE `nv4_vi_laws_admins` ADD `areaid` SMALLINT(4) UNSIGNED NOT NULL DEFAULT '0' AFTER `subjectid`;
+
+# Lưu ý cái này phải chạy từ trên xuống
+UPDATE nv4_vi_laws_admins SET admin=3 WHERE admin=2;
+UPDATE nv4_vi_laws_admins SET admin=2 WHERE admin=1;
 ```
 
 Chạy tool cập nhật như sau
