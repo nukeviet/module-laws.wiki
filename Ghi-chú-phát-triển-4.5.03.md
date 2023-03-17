@@ -1,4 +1,4 @@
-## Đổi bảng lĩnh vực
+## Đổi bảng lĩnh vực, phân quyền quản lý theo lĩnh vực
 
 ```sql
 ALTER TABLE `nv4_vi_laws_area` 
@@ -7,6 +7,8 @@ ADD `lev` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0' COMMENT 'Cấp bậc' AFTER `
 ADD `numsubcat` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0' COMMENT 'Số lĩnh vực con' AFTER `lev`, 
 ADD `subcatid` VARCHAR(255) NOT NULL DEFAULT '' COMMENT 'Danh sách ID lĩnh vực con, phân cách bởi dấu phảy' AFTER `numsubcat`, 
 ADD INDEX `sort` (`sort`);
+
+ALTER TABLE `nv4_vi_laws_admins` ADD `areaid` SMALLINT(4) UNSIGNED NOT NULL DEFAULT '0' AFTER `subjectid`;
 ```
 
 Chạy tool cập nhật như sau
