@@ -20,7 +20,7 @@ UPDATE nv4_vi_laws_admins SET admin=3 WHERE admin=2;
 UPDATE nv4_vi_laws_admins SET admin=2 WHERE admin=1;
 ```
 
-Chạy tool cập nhật như sau
+Sau khi chạy hết các câu lệnh SQL bên trên thì chạy tool cập nhật như sau:
 
 ```php
 <?php
