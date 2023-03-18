@@ -59,26 +59,41 @@ foreach ($array_sitelang as $lang) {
     while (list ($mod, $mod_data) = $mquery->fetch(3)) {
         echo "Module " . $mod . ":\n";
 
-        echo "Thêm các trường dữ liệu ";
-        try {
-            $db->query("ALTER TABLE " . $db_config['prefix'] . "_" . $lang . "_" . $mod_data . "_area
-            ADD sort SMALLINT(5) UNSIGNED NOT NULL DEFAULT '1' COMMENT 'Thứ tự tổng thể' AFTER weight,
-            ADD lev TINYINT(1) UNSIGNED NOT NULL DEFAULT '0' COMMENT 'Cấp bậc' AFTER sort,
-            ADD numsubcat TINYINT(1) UNSIGNED NOT NULL DEFAULT '0' COMMENT 'Số lĩnh vực con' AFTER lev,
-            ADD subcatid VARCHAR(255) NOT NULL DEFAULT '' COMMENT 'Danh sách ID lĩnh vực con, phân cách bởi dấu phảy' AFTER numsubcat,
-            ADD INDEX sort (sort);");
-            echo "=&gt; OK\n";
-        } catch (PDOException $e) {
-            echo "&gt; ERROR: " . nv_htmlspecialchars($e->getMessage()) . "\n";
-        }
-
-        echo "Chỉnh lại cấu trúc dữ liệu ";
+        echo "Chỉnh lại cấu trúc dữ liệu: ";
         try {
             $prefix_table = $db_config['prefix'] . "_" . $lang . "_" . $mod_data;
             nv_fix_cat_order();
             echo "=&gt; OK\n";
         } catch (PDOException $e) {
             echo "&gt; ERROR: " . nv_htmlspecialchars($e->getMessage()) . "\n";
+        }
+
+        echo "Xử lý area_ids của các văn bản: OK\n";
+        $offset = 0;
+        while (1) {
+            $sql = "SELECT id FROM " . $db_config['prefix'] . "_" . $lang . "_" . $mod_data . "_row
+            ORDER BY id ASC LIMIT 1000 OFFSET " . $offset;
+            $result = $db->query($sql);
+
+            $num = 0;
+            while ($row = $result->fetch()) {
+                $num++;
+
+                $sql = "SELECT area_id FROM " . $db_config['prefix'] . "_" . $lang . "_" . $mod_data . "_row_area
+                WHERE row_id=" . $row['id'];
+                $area_id = $db->query($sql)->fetchAll(PDO::FETCH_COLUMN);
+                $area_id = empty($area_id) ? '' : implode(',', $area_id);
+
+                $sql = "UPDATE " . $db_config['prefix'] . "_" . $lang . "_" . $mod_data . "_row SET
+                area_ids=" . $db->quote($area_id) . " WHERE id=" . $row['id'];
+                $db->query($sql);
+            }
+            $result->closeCursor();
+
+            $offset += 1000;
+            if ($num <= 0) {
+                break;
+            }
         }
     }
 }
@@ -131,4 +146,5 @@ function nv_fix_cat_order($parentid = 0, $order = 0, $lev = 0)
     }
     return $order;
 }
+
 ```
