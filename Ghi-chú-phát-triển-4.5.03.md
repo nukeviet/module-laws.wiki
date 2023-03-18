@@ -9,6 +9,11 @@ ADD `subcatid` VARCHAR(255) NOT NULL DEFAULT '' COMMENT 'Danh sách ID lĩnh v�
 ADD INDEX `sort` (`sort`);
 
 ALTER TABLE `nv4_vi_laws_admins` ADD `areaid` SMALLINT(4) UNSIGNED NOT NULL DEFAULT '0' AFTER `subjectid`;
+ALTER TABLE `nv4_vi_laws_row` ADD `area_ids` VARCHAR(191) NOT NULL DEFAULT '' AFTER `code`, ADD INDEX `area_ids` (`area_ids`);
+ALTER TABLE `nv4_vi_laws_row` ADD INDEX `cid` (`cid`);
+ALTER TABLE `nv4_vi_laws_row` ADD INDEX `sid` (`sid`);
+ALTER TABLE `nv4_vi_laws_row` ADD INDEX `eid` (`eid`);
+ALTER TABLE `nv4_vi_laws_row` ADD INDEX `sgid` (`sgid`);
 
 # Lưu ý cái này phải chạy từ trên xuống
 UPDATE nv4_vi_laws_admins SET admin=3 WHERE admin=2;
